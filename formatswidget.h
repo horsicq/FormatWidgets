@@ -22,7 +22,9 @@
 #define FORMATSWIDGET_H
 
 #include "dialogarchive.h"
+#ifdef USE_PEID
 #include "peid_widget.h"
+#endif
 #include "dialogbinary.h"
 #include "dialogdex.h"
 #include "dialogelf.h"
@@ -156,6 +158,9 @@ protected:
 
 private:
     Ui::FormatsWidget *ui;
+#ifdef USE_PEID
+    PEID_Widget *m_pPageScanPEID;
+#endif
     QString m_sFileName;
     bool m_bScan;
 };

@@ -26,6 +26,12 @@ FormatsWidget::FormatsWidget(QWidget *pParent) : XShortcutsWidget(pParent), ui(n
 {
     ui->setupUi(this);
 
+#ifdef USE_PEID
+    m_pPageScanPEID = new PEID_Widget(ui->stackedWidgetScan);
+    m_pPageScanPEID->setObjectName(QString("pageScanPEID"));
+    ui->stackedWidgetScan->addWidget(m_pPageScanPEID);
+#endif
+
     XOptions::adjustToolButton(ui->toolButtonEntryPoint, XOptions::ICONTYPE_ENTRY, Qt::ToolButtonIconOnly);
     XOptions::adjustToolButton(ui->toolButtonMemoryMap, XOptions::ICONTYPE_MEMORYMAP);
     XOptions::adjustToolButton(ui->toolButtonPEExport, XOptions::ICONTYPE_EXPORT);
@@ -145,9 +151,11 @@ FormatsWidget::FormatsWidget(QWidget *pParent) : XShortcutsWidget(pParent), ui(n
     connect(ui->pageScanYARA, SIGNAL(scanStarted()), this, SIGNAL(scanStarted()));
     connect(ui->pageScanYARA, SIGNAL(scanFinished()), this, SIGNAL(scanFinished()));
 
-    connect(ui->pageScanPEID, SIGNAL(scanStarted()), this, SIGNAL(scanStarted()));
-    connect(ui->pageScanPEID, SIGNAL(scanFinished()), this, SIGNAL(scanFinished()));
-    connect(ui->pageScanPEID, SIGNAL(currentFileType(qint32)), this, SLOT(_currentFileType(qint32)));
+#ifdef USE_PEID
+    connect(m_pPageScanPEID, SIGNAL(scanStarted()), this, SIGNAL(scanStarted()));
+    connect(m_pPageScanPEID, SIGNAL(scanFinished()), this, SIGNAL(scanFinished()));
+    connect(m_pPageScanPEID, SIGNAL(currentFileType(qint32)), this, SLOT(_currentFileType(qint32)));
+#endif
 
     // connect(ui->pageScanNFD, SIGNAL(showInfo()), this, SLOT(_showNfdInfo()));
     connect(ui->pageScanYARA, SIGNAL(showInfo()), this, SLOT(_showYaraInfo()));
@@ -182,7 +190,9 @@ void FormatsWidget::setGlobal(XShortcuts *pShortcuts, XOptions *pXOptions)
     ui->pageScanDIE->setGlobal(pShortcuts, pXOptions);
     ui->pageScanNFD->setGlobal(pShortcuts, pXOptions);
     ui->pageScanYARA->setGlobal(pShortcuts, pXOptions);
-    ui->pageScanPEID->setGlobal(pShortcuts, pXOptions);
+#ifdef USE_PEID
+    m_pPageScanPEID->setGlobal(pShortcuts, pXOptions);
+#endif
 
     XShortcutsWidget::setGlobal(pShortcuts, pXOptions);
 }
@@ -200,14 +210,18 @@ void FormatsWidget::adjustView()
     } else if (sScanEngine == "yara") {
         ui->comboBoxScanEngine->setCurrentIndex(2);
 #endif
+#ifdef USE_PEID
     } else if (sScanEngine == "peid") {
         ui->comboBoxScanEngine->setCurrentIndex(3);
+#endif
     }
 
     ui->pageScanDIE->adjustView();
     ui->pageScanNFD->adjustView();
     ui->pageScanYARA->adjustView();
-    ui->pageScanPEID->adjustView();
+#ifdef USE_PEID
+    m_pPageScanPEID->adjustView();
+#endif
 }
 
 void FormatsWidget::setAdvanced(bool bState)
@@ -513,8 +527,10 @@ void FormatsWidget::scan()
             options.bHandleInfo = true;
             ui->pageScanYARA->setData(m_sFileName, options, m_bScan);
 #endif
+#ifdef USE_PEID
         } else if (sData == "peid") {
-            ui->pageScanPEID->setData(m_sFileName, m_bScan, getCurrentFileType());
+            m_pPageScanPEID->setData(m_sFileName, m_bScan, getCurrentFileType());
+#endif
         }
     }
 }
@@ -1016,7 +1032,13 @@ QString FormatsWidget::getScanEngine(const QString &sDefault)
 {
     QString sResult = sDefault;
 
-    if (sDefault == "auto") {
+#ifndef USE_PEID
+    if (sResult == "peid") {
+        sResult = "auto";
+    }
+#endif
+
+    if (sResult == "auto") {
         sResult = "die";
 
         XBinary::FT fileType = getCurrentFileType();
@@ -1041,8 +1063,10 @@ void FormatsWidget::adjustScanTab(const QString &sIndex)
     } else if (sIndex == "yara") {
         ui->stackedWidgetScan->setCurrentIndex(2);
 #endif
+#ifdef USE_PEID
     } else if (sIndex == "peid") {
         ui->stackedWidgetScan->setCurrentIndex(3);
+#endif
     }
 }
 

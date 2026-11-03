@@ -14,7 +14,9 @@ include(${CMAKE_CURRENT_LIST_DIR}/../XEntropyWidget/xentropywidget.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/../nfd_widget/nfd_widget.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/../yara_widget/yara_widget.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/../die_widget/die_widget.cmake)
-include(${CMAKE_CURRENT_LIST_DIR}/../peid_widget/peid_widget.cmake)
+if(NOT DEFINED WITH_PEID OR WITH_PEID)
+    include(${CMAKE_CURRENT_LIST_DIR}/../peid_widget/peid_widget.cmake)
+endif()
 include(${CMAKE_CURRENT_LIST_DIR}/../XScanEngine/xscanengine.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/../XHashWidget/xhashwidget.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/../XDisasmView/xdisasmview.cmake)
@@ -49,7 +51,6 @@ set(FORMATWIDGET_SOURCES
     ${YARA_WIDGET_SOURCES}
     ${XSCANENGINE_SOURCES}
     ${DIE_WIDGET_SOURCES}
-    ${PEID_WIDGET_SOURCES}
     ${XHASHWIDGET_SOURCES}
     ${XDISASMVIEW_SOURCES}
     ${XDEMANGLEWIDGET_SOURCES}
@@ -84,3 +85,7 @@ set(FORMATWIDGET_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/toolswidget.h
     ${CMAKE_CURRENT_LIST_DIR}/toolswidget.ui
     )
+
+if(NOT DEFINED WITH_PEID OR WITH_PEID)
+    list(APPEND FORMATWIDGET_SOURCES ${PEID_WIDGET_SOURCES})
+endif()
