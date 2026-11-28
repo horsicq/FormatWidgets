@@ -490,6 +490,7 @@ void PEProcessData::_process()
         for (qint32 i = 0; (i < nNumberOfIDs) && (isRun()); i++) {
             QStandardItem *pItem = new QStandardItem;
             pItem->setData(i, Qt::DisplayRole);
+            pItem->setData(i, Qt::UserRole);
             (*m_ppModel)->setItem(i, 0, pItem);
             (*m_ppModel)->setItem(i, N_IMAGE_IMPORT::OriginalFirstThunk + 1, new QStandardItem(XBinary::valueToHex(listID.at(i).OriginalFirstThunk)));
             (*m_ppModel)->setItem(i, N_IMAGE_IMPORT::TimeDateStamp + 1, new QStandardItem(XBinary::valueToHex(listID.at(i).TimeDateStamp)));

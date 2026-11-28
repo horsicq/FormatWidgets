@@ -2678,9 +2678,10 @@ void PEWidget::onTableView_ImportLibraries_currentRowChanged(const QModelIndex &
 {
     Q_UNUSED(previous)
 
-    qint32 nRow = current.row();
+    bool bIsValidRow = false;
+    qint32 nRow = current.sibling(current.row(), 0).data(Qt::UserRole).toInt(&bIsValidRow);
 
-    if (nRow != -1) {
+    if (bIsValidRow && (nRow >= 0)) {
         loadImportLibrary(nRow);
     }
 }
