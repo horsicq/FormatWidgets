@@ -267,7 +267,7 @@ void FormatsWidget::reload()
     QFile file;
     file.setFileName(m_sFileName);
 
-    if (file.open(QIODevice::ReadOnly)) {
+    if (!m_sFileName.isEmpty() && file.open(QIODevice::ReadOnly)) {
         ui->lineEditFileSize->setValue_uint64(file.size(), XLineEditHEX::_MODE_SIZE);
 
         XBinary::_MEMORY_MAP memoryMap = XFormats::getMemoryMap(fileType, XBinary::MAPMODE_UNKNOWN, &file);

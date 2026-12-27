@@ -253,6 +253,8 @@ protected:
     bool eventFilter(QObject *pObject, QEvent *pEvent) override;
 
 private:
+    // The base const accessor reports shortcut state, separate from the device's read-only state.
+    using XShortcutsWidget::isReadonly;
     void seedNavigationSplitter();
 
     QSplitter *m_pNaviSplitter;
