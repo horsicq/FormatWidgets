@@ -24,6 +24,37 @@
 
 #include "ui_searchstringswidget.h"
 
+namespace {
+// Save uses the table's display roles. Keep the value and numeric size intact
+// and put the record limit in this view's Info column and tooltip.
+class StringsResultModel final : public XModel_MSRecord {
+public:
+    using XModel_MSRecord::XModel_MSRecord;
+
+    QVariant data(const QModelIndex &index, int nRole = Qt::DisplayRole) const override
+    {
+        if ((index.column() == COLUMN_INFO) && ((nRole == Qt::DisplayRole) || (nRole == Qt::ToolTipRole))) {
+            const quint32 nSize = XModel_MSRecord::data(index, Qt::UserRole + USERROLE_SIZE).toUInt();
+            const quint32 nMaxBytes = (std::numeric_limits<quint16>::max)();
+
+            if (nSize >= nMaxBytes - 3) {
+                const quint32 nType = XModel_MSRecord::data(index, Qt::UserRole + USERROLE_STRING1).toUInt();
+                const bool bCutPair = (nType == XBinary::VT_U) && (nSize == nMaxBytes - 3) &&
+                                      (XModel_MSRecord::data(index, Qt::UserRole + USERROLE_STRING2).toUInt() == XBinary::MS_RECORD::UTF16LE_PREFIX);
+                if (bCutPair || ((nType == XBinary::VT_A) && (nSize == nMaxBytes)) || ((nType == XBinary::VT_U) && (nSize == nMaxBytes - 1))) {
+                    const QString sType = XModel_MSRecord::data(index, Qt::DisplayRole).toString();
+
+                    const quint32 nLimit = (nType == XBinary::VT_U) ? nMaxBytes - 1 : nMaxBytes;
+                    return SearchStringsWidget::tr("Limit of %1 bytes reached. %2 text may be truncated.").arg(nLimit).arg(sType);
+                }
+            }
+        }
+
+        return XModel_MSRecord::data(index, nRole);
+    }
+};
+}  // namespace
+
 SearchStringsWidget::SearchStringsWidget(QWidget *pParent) : XShortcutsWidget(pParent), ui(new Ui::SearchStringsWidget)
 {
     ui->setupUi(this);
@@ -410,7 +441,7 @@ void SearchStringsWidget::search()
             // dmp.processModel(&listRecords, &g_pModel, options, MultiSearch::TYPE_STRINGS);
             // dmp.showDialogDelay();
 
-            XModel_MSRecord *pModel = new XModel_MSRecord(m_pDevice, options.memoryMap, &m_listRecords, XBinary::VT_STRING, this);
+            XModel_MSRecord *pModel = new StringsResultModel(m_pDevice, options.memoryMap, &m_listRecords, XBinary::VT_STRING, this);
 
             ui->tableViewResult->setCustomModel(pModel, true);
 

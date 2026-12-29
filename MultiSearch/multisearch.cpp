@@ -21,6 +21,7 @@
 #include "multisearch.h"
 
 #include <QMutexLocker>
+#include <limits>
 
 MultiSearch::MultiSearch(QObject *pParent) : XThreadObject(pParent)
 {
@@ -157,7 +158,9 @@ void MultiSearch::process()
         XBinary::STRINGSEARCH_OPTIONS ssOptions = {};
         ssOptions.nLimit = N_MAX;
         ssOptions.nMinLenght = m_options.nMinLenght;
-        ssOptions.nMaxLenght = 256;
+        // Strings exports these records directly. Request the full byte range of MS_RECORD::nSize.
+        // The UTF-16 reader applies its own limit in code units. Keep the database preview unchanged.
+        ssOptions.nMaxLenght = (m_type == TYPE_STRINGS) ? (std::numeric_limits<quint16>::max)() : 256;
         ssOptions.bAnsi = m_options.bAnsi;
         // ssOptions.bUTF8 = m_options.bUTF8;
         ssOptions.bUnicode = m_options.bUnicode;
