@@ -19,6 +19,7 @@
  * SOFTWARE.
  */
 #include "searchstringswidget.h"
+#include "stringsfindbar.h"
 
 #include <limits>
 
@@ -58,6 +59,11 @@ public:
 SearchStringsWidget::SearchStringsWidget(QWidget *pParent) : XShortcutsWidget(pParent), ui(new Ui::SearchStringsWidget)
 {
     ui->setupUi(this);
+
+    m_pFindBar = new StringsFindBar(ui->tableViewResult, XModel_MSRecord::COLUMN_VALUE, this);
+    ui->verticalLayout_5->insertWidget(1, m_pFindBar);
+    ui->toolButtonFind->setToolTip(tr("Find in strings (%1)").arg(QKeySequence(QKeySequence::Find).toString(QKeySequence::NativeText)));
+    connect(ui->toolButtonFind, &QToolButton::clicked, m_pFindBar, &StringsFindBar::openFind);
 
     addShortcut(X_ID_TABLE_FOLLOWIN_HEX, this, SLOT(_hex()));
     addShortcut(X_ID_TABLE_FOLLOWIN_DISASM, this, SLOT(_disasm()));
@@ -444,11 +450,12 @@ void SearchStringsWidget::search()
             XModel_MSRecord *pModel = new StringsResultModel(m_pDevice, options.memoryMap, &m_listRecords, XBinary::VT_STRING, this);
 
             ui->tableViewResult->setCustomModel(pModel, true);
+            m_pFindBar->bindModel();
 
             connect(ui->tableViewResult->selectionModel(), SIGNAL(selectionChanged(QItemSelection, QItemSelection)), this,
                     SLOT(on_tableViewSelection(QItemSelection, QItemSelection)));
 
-            connect(ui->tableViewResult->getProxyModel(), SIGNAL(layoutChanged()), this, SLOT(onFilterUpdated()));
+            connect(ui->tableViewResult->getProxyModel(), SIGNAL(layoutChanged()), this, SLOT(onFilterUpdated()), Qt::UniqueConnection);
 
             ui->progressBarFilter->setValue(100);
             ui->progressBarFilter->setFormat((QString("%1 ") + tr("strings found")).arg(m_listRecords.count()));

@@ -100,6 +100,13 @@
       <widget class="QLineEdit" name="lineEditMask"/>
      </item>
      <item>
+      <widget class="QToolButton" name="toolButtonFind">
+       <property name="text">
+        <string>Find</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QToolButton" name="toolButtonSave">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Minimum" vsizetype="Minimum">

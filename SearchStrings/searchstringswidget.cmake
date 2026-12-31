@@ -18,6 +18,8 @@ set(SEARCHSTRINGSWIDGET_SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/dialogsearchstrings.cpp
     ${CMAKE_CURRENT_LIST_DIR}/dialogsearchstrings.h
     ${CMAKE_CURRENT_LIST_DIR}/dialogsearchstrings.ui
+    ${CMAKE_CURRENT_LIST_DIR}/stringsfindbar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/stringsfindbar.h
     ${CMAKE_CURRENT_LIST_DIR}/searchstringswidget.cpp
     ${CMAKE_CURRENT_LIST_DIR}/searchstringswidget.h
     ${CMAKE_CURRENT_LIST_DIR}/searchstringswidget.ui
