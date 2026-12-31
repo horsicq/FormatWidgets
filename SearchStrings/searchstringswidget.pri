@@ -2,10 +2,12 @@ INCLUDEPATH += $$PWD
 DEPENDPATH += $$PWD
 
 HEADERS += \
+    $$PWD/stringsfindbar.h \
     $$PWD/dialogsearchstrings.h \
     $$PWD/searchstringswidget.h
 
 SOURCES += \
+    $$PWD/stringsfindbar.cpp \
     $$PWD/dialogsearchstrings.cpp \
     $$PWD/searchstringswidget.cpp
 

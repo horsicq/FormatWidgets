@@ -41,6 +41,8 @@ namespace Ui {
 class SearchStringsWidget;
 }
 
+class StringsFindBar;
+
 class SearchStringsWidget : public XShortcutsWidget {
     Q_OBJECT
 
@@ -101,6 +103,7 @@ signals:
 
 private:
     Ui::SearchStringsWidget *ui;
+    StringsFindBar *m_pFindBar;
     QIODevice *m_pDevice;
     SearchStringsWidget::OPTIONS m_options;
     QVector<XBinary::MS_RECORD> m_listRecords;
