@@ -66,6 +66,16 @@
       </widget>
      </item>
      <item>
+      <widget class="QCheckBox" name="checkBoxFullUnicode">
+       <property name="toolTip">
+        <string>Include all printable Unicode scripts. This can interpret arbitrary binary data as text.</string>
+       </property>
+       <property name="text">
+        <string>All scripts</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QCheckBox" name="checkBoxNullTerminated">
        <property name="text">
         <string>Null-terminated</string>

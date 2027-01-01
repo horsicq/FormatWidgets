@@ -164,6 +164,7 @@ void MultiSearch::process()
         ssOptions.bAnsi = m_options.bAnsi;
         // ssOptions.bUTF8 = m_options.bUTF8;
         ssOptions.bUnicode = m_options.bUnicode;
+        ssOptions.bFullUnicode = m_options.bFullUnicode;
         ssOptions.bNullTerminated = m_options.bNullTerminated;
         // ssOptions.sANSICodec = m_options.sANSICodec;
         ssOptions.bLinks = m_options.bLinks;
