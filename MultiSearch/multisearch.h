@@ -52,6 +52,7 @@ public:
         // bool bUTF8;     // TODO
         bool bUnicode;
         bool bNullTerminated;
+        bool bFullUnicode = false;
         // QString sANSICodec;
         bool bLinks;
         QString sMask;

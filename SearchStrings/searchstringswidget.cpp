@@ -59,6 +59,7 @@ public:
 SearchStringsWidget::SearchStringsWidget(QWidget *pParent) : XShortcutsWidget(pParent), ui(new Ui::SearchStringsWidget)
 {
     ui->setupUi(this);
+    connect(ui->checkBoxUnicode, &QCheckBox::toggled, ui->checkBoxFullUnicode, &QWidget::setEnabled);
 
     m_pFindBar = new StringsFindBar(ui->tableViewResult, XModel_MSRecord::COLUMN_VALUE, this);
     ui->verticalLayout_5->insertWidget(1, m_pFindBar);
@@ -415,6 +416,7 @@ void SearchStringsWidget::search()
             options.bAnsi = m_options.bAnsi;
             // options.bUTF8 = g_options.bUTF8;
             options.bUnicode = m_options.bUnicode;
+            options.bFullUnicode = ui->checkBoxFullUnicode->isChecked();
             options.bNullTerminated = m_options.bNullTerminated;
             // options.sANSICodec = g_options.sANSICodec;
             options.bLinks = m_options.bLinks;
